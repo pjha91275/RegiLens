@@ -80,11 +80,5 @@ npm run build          # Production build
 - `GET /api/history/[id]` / `DELETE /api/history/[id]` — Fetch or delete a saved batch
 - `GET /api/health` — Returns service and MongoDB Atlas connectivity status
 
----
 
-## Deploying to Vercel
 
-1. Push this repository to GitHub (public).
-2. Import the repo into [Vercel](https://vercel.com/new).
-3. Add `MONGODB_URI` and `MONGODB_DB_NAME` in **Project Settings → Environment Variables** (if using MongoDB Atlas).
-4. Click **Deploy**. Every push to `main` redeploys automatically.
