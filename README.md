@@ -2,6 +2,9 @@
 
 A focused, fast, editorial-grade bulk validator and decoder for Indian **Corporate Identity Numbers (CIN)** and **Limited Liability Partnership Identification Numbers (LLPIN)** — built for Chartered Accountants, lawyers, compliance teams, and founders.
 
+- **Live Demo:** [https://regilens-cin.vercel.app](https://regilens-cin.vercel.app)
+- **GitHub Repository:** [https://github.com/pjha91275/RegiLens](https://github.com/pjha91275/RegiLens)
+
 ---
 
 ## Features
