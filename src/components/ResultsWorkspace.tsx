@@ -235,14 +235,36 @@ function RowDetailPanel({ item }: { item: ParsedIdentifier }) {
           )}
 
           {item.warnings.length > 0 && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
-              <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-amber-800">
+            <div
+              className={cn(
+                "rounded-xl border p-3.5",
+                item.warnings.some((w) => w.severity === "warning")
+                  ? "border-amber-200 bg-amber-50/80"
+                  : "border-sky-200 bg-sky-50/80"
+              )}
+            >
+              <div
+                className={cn(
+                  "mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em]",
+                  item.warnings.some((w) => w.severity === "warning")
+                    ? "text-amber-800"
+                    : "text-sky-800"
+                )}
+              >
                 <Info className="h-3.5 w-3.5" />
-                Notes &amp; Warnings
+                {item.warnings.some((w) => w.severity === "warning")
+                  ? "Notes & Warnings"
+                  : "Informational Notes"}
               </div>
               <ul className="space-y-1.5">
                 {item.warnings.map((w, i) => (
-                  <li key={i} className="text-xs leading-relaxed text-amber-900">
+                  <li
+                    key={i}
+                    className={cn(
+                      "text-xs leading-relaxed",
+                      w.severity === "warning" ? "text-amber-900" : "text-sky-900"
+                    )}
+                  >
                     <span className="font-semibold">{w.segment}:</span> {w.message}
                   </li>
                 ))}
@@ -457,7 +479,7 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
 
       {/* Executive Summary KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        {kpis.map((kpi) => {
+        {kpis.map((kpi, idx) => {
           const active = filter === kpi.key;
           return (
             <button
@@ -469,6 +491,7 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
               }}
               className={cn(
                 "flex flex-col items-start rounded-2xl border bg-white p-4 text-left transition",
+                idx === kpis.length - 1 && "col-span-2 sm:col-span-1",
                 active
                   ? "border-indigo-500 ring-2 ring-indigo-500/15 shadow-sm"
                   : "border-slate-200/90 hover:border-slate-300 hover:shadow-sm"
@@ -495,51 +518,53 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
 
       {/* Results Card */}
       <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_12px_36px_-20px_rgba(15,23,42,0.16)]">
-        {/* Controls Toolbar */}
-        <div className="flex flex-col gap-3 border-b border-slate-200/80 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {filterPills.map((pill) => {
-              const active = filter === pill.key;
-              return (
-                <button
-                  key={pill.key}
-                  type="button"
-                  onClick={() => {
-                    setFilter(pill.key);
-                    setPage(1);
-                  }}
-                  className={cn(
-                    "relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition",
-                    active
-                      ? "text-white"
-                      : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="results-filter-pill"
-                      transition={{ type: "spring", stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-slate-900"
-                    />
-                  )}
-                  <span className="relative z-10">{pill.label}</span>
-                  <span
+        {/* Controls Toolbar — clean two-row balanced layout */}
+        <div className="flex flex-col gap-3 border-b border-slate-200/80 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {filterPills.map((pill) => {
+                const active = filter === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() => {
+                      setFilter(pill.key);
+                      setPage(1);
+                    }}
                     className={cn(
-                      "relative z-10 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums",
-                      active ? "bg-white/20 text-white" : "bg-white text-slate-500"
+                      "relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition",
+                      active
+                        ? "text-white"
+                        : "bg-slate-100/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                     )}
                   >
-                    {formatNumber(pill.count)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    {active && (
+                      <motion.span
+                        layoutId="results-filter-pill"
+                        transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-slate-900"
+                      />
+                    )}
+                    <span className="relative z-10">{pill.label}</span>
+                    <span
+                      className={cn(
+                        "relative z-10 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums",
+                        active ? "bg-white/20 text-white" : "bg-white text-slate-500"
+                      )}
+                    >
+                      {formatNumber(pill.count)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[180px] flex-1 sm:flex-none">
+            <div className="relative min-w-[200px] flex-1 sm:flex-none">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
+                id="results-filter-search"
+                name="resultsSearch"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => {
@@ -547,69 +572,88 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
                   setPage(1);
                 }}
                 placeholder="Filter state, year, error…"
-                className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15 sm:w-52"
+                aria-label="Filter results by state, year, or error"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15 sm:w-64"
               />
             </div>
+          </div>
 
-            {summary.duplicateCount > 0 && (
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                <input
-                  type="checkbox"
-                  checked={hideDuplicates}
-                  onChange={(e) => {
-                    setHideDuplicates(e.target.checked);
-                    setPage(1);
-                  }}
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-                />
-                Deduplicate
-              </label>
-            )}
-
-            <button
-              type="button"
-              onClick={() =>
-                triggerCopy(
-                  "valid",
-                  filteredResults
-                    .filter((r) => r.isValid)
-                    .map((r) => r.normalized)
-                    .join("\n")
-                )
-              }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
-            >
-              {copiedKey === "valid" ? (
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-slate-500" />
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
+            <div className="flex items-center gap-3 text-xs text-slate-500">
+              <span>
+                Showing{" "}
+                <strong className="font-semibold text-slate-800 tabular-nums">
+                  {formatNumber(filteredResults.length)}
+                </strong>{" "}
+                of {formatNumber(summary.totalLines)}
+              </span>
+              {summary.duplicateCount > 0 && (
+                <label
+                  htmlFor="results-deduplicate-toggle"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <input
+                    id="results-deduplicate-toggle"
+                    name="deduplicate"
+                    type="checkbox"
+                    checked={hideDuplicates}
+                    onChange={(e) => {
+                      setHideDuplicates(e.target.checked);
+                      setPage(1);
+                    }}
+                    className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  />
+                  Hide duplicates ({summary.duplicateCount})
+                </label>
               )}
-              Copy valid
-            </button>
+            </div>
 
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Export CSV
-            </button>
-
-            {data.persisted && data.id && shareUrl && (
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => triggerCopy("share", shareUrl)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                onClick={() =>
+                  triggerCopy(
+                    "valid",
+                    filteredResults
+                      .filter((r) => r.isValid)
+                      .map((r) => r.normalized)
+                      .join("\n")
+                  )
+                }
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
               >
-                {copiedKey === "share" ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                {copiedKey === "valid" ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
                 ) : (
-                  <Share2 className="h-3.5 w-3.5" />
+                  <Copy className="h-3.5 w-3.5 text-slate-500" />
                 )}
-                {copiedKey === "share" ? "Link copied" : "Share"}
+                {copiedKey === "valid" ? "Copied!" : "Copy valid"}
               </button>
-            )}
+
+              <button
+                type="button"
+                onClick={handleExportCsv}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Export CSV
+              </button>
+
+              {data.persisted && data.id && shareUrl && (
+                <button
+                  type="button"
+                  onClick={() => triggerCopy("share", shareUrl)}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                >
+                  {copiedKey === "share" ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  ) : (
+                    <Share2 className="h-3.5 w-3.5" />
+                  )}
+                  {copiedKey === "share" ? "Link copied" : "Share"}
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -730,8 +774,12 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
                                   ? `${item.errors[0].segment}: ${item.errors[0].message} (+${item.errors.length - 1} more)`
                                   : primaryIssue}
                               </span>
-                            ) : item.warnings.length > 0 ? (
+                            ) : item.warnings.some((w) => w.severity === "warning") ? (
                               <span className="line-clamp-2 text-amber-800">
+                                {item.warnings.find((w) => w.severity === "warning")?.message}
+                              </span>
+                            ) : item.warnings.length > 0 ? (
+                              <span className="line-clamp-2 text-sky-700">
                                 {primaryIssue}
                               </span>
                             ) : item.industryLabel ? (
@@ -842,8 +890,13 @@ export function ResultsWorkspace({ data, readOnlyBanner }: ResultsWorkspaceProps
                           {item.errors[0].segment}: {item.errors[0].message}
                         </p>
                       )}
-                      {item.errors.length === 0 && item.warnings.length > 0 && (
+                      {item.errors.length === 0 && item.warnings.some((w) => w.severity === "warning") && (
                         <p className="text-xs leading-snug text-amber-800">
+                          {item.warnings.find((w) => w.severity === "warning")?.message}
+                        </p>
+                      )}
+                      {item.errors.length === 0 && !item.warnings.some((w) => w.severity === "warning") && item.warnings.length > 0 && (
+                        <p className="text-xs leading-snug text-sky-700">
                           {item.warnings[0].message}
                         </p>
                       )}

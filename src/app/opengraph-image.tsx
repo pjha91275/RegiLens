@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "RegiLens — Indian CIN & LLPIN Checker";
 export const size = {
   width: 1200,
@@ -20,8 +19,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "radial-gradient(circle at 85% 15%, #CCFBF1 0%, #EEF2FF 40%, #F6F8FC 100%)",
-          fontFamily: "sans-serif",
+            "linear-gradient(135deg, #EEF2FF 0%, #F6F8FC 50%, #CCFBF1 100%)",
           color: "#0F172A",
         }}
       >
@@ -31,7 +29,8 @@ export default function OpenGraphImage() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: "linear-gradient(135deg, #3730A3 0%, #4F46E5 55%, #0D9488 100%)",
+              background:
+                "linear-gradient(135deg, #3730A3 0%, #4F46E5 55%, #0D9488 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -47,17 +46,31 @@ export default function OpenGraphImage() {
               }}
             />
           </div>
-          <span style={{ fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>
+          <span style={{ fontSize: 36, fontWeight: 700, color: "#0F172A" }}>
             RegiLens
           </span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>
-            Indian CIN & LLPIN,{" "}
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 64,
+              fontWeight: 800,
+              lineHeight: 1.08,
+            }}
+          >
+            <span>Indian CIN &amp; LLPIN,&nbsp;</span>
             <span style={{ color: "#4338CA" }}>decoded.</span>
           </div>
-          <div style={{ fontSize: 28, color: "#475569", maxWidth: 820, lineHeight: 1.4 }}>
+          <div
+            style={{
+              fontSize: 28,
+              color: "#475569",
+              maxWidth: 880,
+              lineHeight: 1.4,
+            }}
+          >
             Paste a list of Corporate Identity Numbers or LLPINs to validate format,
             pinpoint exact errors, and decode every MCA segment instantly.
           </div>
@@ -66,14 +79,14 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            gap: 12,
-            padding: 18,
+            gap: 14,
+            padding: "18px 26px",
             borderRadius: 18,
             background: "#FFFFFF",
-            border: "1px solid #E2E8F0",
-            fontSize: 26,
-            fontFamily: "monospace",
+            border: "2px solid #E2E8F0",
+            fontSize: 28,
             fontWeight: 700,
+            alignSelf: "flex-start",
           }}
         >
           <span style={{ color: "#4338CA" }}>L</span>

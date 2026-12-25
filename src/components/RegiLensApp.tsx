@@ -226,6 +226,8 @@ export function RegiLensApp({
                         Upload
                       </button>
                       <input
+                        id="identifier-file-upload"
+                        name="identifierFile"
                         ref={fileInputRef}
                         type="file"
                         accept=".txt,.csv"
@@ -265,6 +267,8 @@ export function RegiLensApp({
                       {liveStats.rawLineCount > 200 && <div>…</div>}
                     </div>
                     <textarea
+                      id="identifier-bulk-input"
+                      name="identifiers"
                       value={inputText}
                       onChange={(e) => {
                         setInputText(e.target.value);
@@ -436,7 +440,11 @@ export function RegiLensApp({
         {/* Results Anchor */}
         <div ref={resultsAnchorRef} className="scroll-mt-20">
           {result && (
-            <ResultsWorkspace data={result} readOnlyBanner={readOnlyBanner} />
+            <ResultsWorkspace
+              key={result.id ?? result.checkedAt}
+              data={result}
+              readOnlyBanner={readOnlyBanner}
+            />
           )}
         </div>
 

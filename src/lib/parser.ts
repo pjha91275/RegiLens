@@ -620,7 +620,6 @@ function parseCIN(
       severity: "error",
     });
   } else if (stateInfo.status === "legacy" || stateInfo.status === "sub-roc") {
-    stateAnatomyStatus = "warning";
     warnings.push({
       segment: "State / ROC Code",
       positions: "Chars 7–8",
@@ -669,7 +668,6 @@ function parseCIN(
     } else {
       companyAge = currentYear - incorporationYear;
       if (incorporationYear < 1956) {
-        yearAnatomyStatus = "warning";
         warnings.push({
           segment: "Year of Incorporation",
           positions: "Chars 9–12",

@@ -149,10 +149,13 @@ export function FormatReference() {
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
+                id="format-state-search"
+                name="stateSearch"
                 type="search"
                 value={stateSearch}
                 onChange={(e) => setStateSearch(e.target.value)}
                 placeholder="Search state or code…"
+                aria-label="Search state or ROC code"
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs focus:border-indigo-500 focus:bg-white focus:outline-none sm:w-56"
               />
             </div>
